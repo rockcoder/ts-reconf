@@ -3,25 +3,6 @@ import { ScriptTarget } from "typescript/sync";
 
 const ruleId = "ts.target-lib.conflict";
 
-const TARGET_ORDER: Record<string, number> = {
-    "es3": 0,
-    "es5": 1,
-    "es6": 2,
-    "es2015": 2,
-    "es2016": 3,
-    "es2017": 4,
-    "es2018": 5,
-    "es2019": 6,
-    "es2020": 7,
-    "es2021": 8,
-    "es2022": 9,
-    "es2023": 10,
-    "es2024": 11,
-    "es2025": 12,
-    "esnext": 99,
-    "latest": 99,
-};
-
 function normalize(value: string): string {
     return value
         .toLowerCase()
@@ -34,7 +15,16 @@ function getTargetIndex(target?: string): number {
         return -1;
     }
 
-    return TARGET_ORDER[normalize(target)] ?? -1;
+    const normalized = normalize(target);
+    if (normalized === "esnext" || normalized === "latest") return 99;
+    if (normalized === "es3") return 0;
+    if (normalized === "es5") return 1;
+    if (normalized === "es6" || normalized === "es2015") return 2;
+
+    // ES2016 is index 3, ES2017 is 4, and future annual targets follow the
+    // same sequence. This avoids falling out of date each January.
+    const year = /^es(20\d{2})(?:\.|$)/.exec(normalized)?.[1];
+    return year ? Number(year) - 2013 : -1;
 }
 
 function extractLibVersions(libs: string[]): string[] {
@@ -52,7 +42,7 @@ function getHighestLib(libVersions: string[]): string | null {
     let highest: string | null = null;
 
     for (const lib of libVersions) {
-        const index = TARGET_ORDER[lib] ?? -1;
+        const index = getTargetIndex(lib);
         if (index > maxIndex) {
             maxIndex = index;
             highest = lib;

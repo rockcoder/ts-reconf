@@ -35,10 +35,10 @@ export const modulePackageTypeRule: Rule = {
                 ruleId,
                 severity: "warn",
                 category: "conflict",
-                message: `"module": "CommonJS" conflicts with the nearest package.json containing "type": "module". Align the TypeScript module setting and package type.`,
+                message: `"module": "CommonJS" may emit .js files inside a package marked "type": "module", which Node treats as ESM. Check your output extensions and package scope, or align the TypeScript module setting and package type.`,
             }];
         }
-        if ((module === ModuleKind.Node16 || module === ModuleKind.NodeNext) &&
+        if ([ModuleKind.Node16, ModuleKind.Node18, ModuleKind.Node20, ModuleKind.NodeNext].includes(module) &&
             packageJson.type !== "module" && packageJson.type !== "commonjs") {
             return [{
                 ruleId,
