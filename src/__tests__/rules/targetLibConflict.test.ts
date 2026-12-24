@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ScriptTarget } from "typescript";
+import { ScriptTarget } from "typescript/sync";
 import { targetLibConflictRule } from "../../rules/targetLibConflict.js";
 import type { AnalysisContext } from "../../types.js";
 

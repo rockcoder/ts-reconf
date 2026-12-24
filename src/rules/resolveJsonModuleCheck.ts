@@ -1,4 +1,4 @@
-import { ModuleResolutionKind } from "typescript";
+import { ModuleResolutionKind } from "typescript/sync";
 
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 

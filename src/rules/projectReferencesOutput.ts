@@ -1,6 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
-import ts from "typescript";
+import { API } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.projectReferences.output";
@@ -20,17 +20,12 @@ export const projectReferencesOutputRule: Rule = {
         if (!config.configPath || !references?.length) return [];
 
         const findings: Finding[] = [];
+        const ts = new API();
         for (const reference of references) {
             const referenceConfigPath = resolveReferenceConfig(reference.path, config.configPath);
             if (!existsSync(referenceConfigPath)) continue;
 
-            const configFile = ts.readConfigFile(referenceConfigPath, ts.sys.readFile);
-            if (configFile.error) continue;
-            const parsed = ts.parseJsonConfigFileContent(
-                configFile.config,
-                ts.sys,
-                path.dirname(referenceConfigPath),
-            );
+            const parsed = ts.parseConfigFile(referenceConfigPath);
             if (parsed.errors.some(error => error.code !== 18003)) continue;
 
             if (!parsed.options.composite) {

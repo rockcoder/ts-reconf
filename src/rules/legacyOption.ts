@@ -1,4 +1,4 @@
-import type { CompilerOptions } from "typescript";
+import type { CompilerOptions } from "../types.js";
 
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 

@@ -1,35 +1,17 @@
-import ts from "typescript";
+import { API } from "typescript/sync";
 import path from "path";
 
 import type { AnalysisContext } from "./types.js";
 
 export function loadTsConfig(tsconfigPath: string): AnalysisContext {
-    const configFile = ts.readConfigFile(tsconfigPath, ts.sys.readFile);
-
-    if (configFile.error) {
-        throw new Error(
-            ts.flattenDiagnosticMessageText(
-                configFile.error.messageText,
-                "\n"
-            )
-        );
-    }
-
-    const configDir = path.dirname(tsconfigPath);
-
-    const parsedTSConfig = ts.parseJsonConfigFileContent(
-        configFile.config,
-        ts.sys,
-        configDir
-    );
+    const ts = new API();
+    const parsedTSConfig = ts.parseConfigFile(path.resolve(tsconfigPath));
 
     const diagnostics = parsedTSConfig.errors.filter(error => error.code !== 18003);
 
     if (diagnostics.length > 0) {
         const messages = diagnostics
-            .map(error =>
-                ts.flattenDiagnosticMessageText(error.messageText, "\n")
-            )
+            .map(error => error.text)
             .join("\n");
 
         throw new Error(`Invalid tsconfig: ${messages}`);
@@ -37,7 +19,7 @@ export function loadTsConfig(tsconfigPath: string): AnalysisContext {
 
     return {
         compilerOptions: parsedTSConfig.options,
-        rawConfig: configFile.config,
+        rawConfig: parsedTSConfig.raw ?? {},
         configPath: path.resolve(tsconfigPath),
         fileNames: parsedTSConfig.fileNames,
     };
