@@ -8,12 +8,14 @@ export const declarationMapCheckRule: Rule = {
         const compilerOptions = config.compilerOptions ?? {};
         const findings: Finding[] = [];
 
-        if (compilerOptions.declarationMap && compilerOptions.declaration === false) {
+        if (compilerOptions.declarationMap &&
+            compilerOptions.declaration !== true &&
+            compilerOptions.composite !== true) {
             findings.push({
                 ruleId: ruleId,
                 category: "redundant",
                 severity: "warn",
-                message: `"declarationMap" emits ".d.ts.map" files but has no effect if "declaration" is not set to "true"`
+                message: `"declarationMap" has no effect unless declaration files are emitted. Enable "declaration" or "composite" to generate the corresponding ".d.ts.map" files.`,
             });
         }
 
