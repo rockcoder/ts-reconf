@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ModuleResolutionKind } from "typescript";
+import { ModuleResolutionKind } from "typescript/sync";
 import { resolveJsonModuleCheckRule } from "../../rules/resolveJsonModuleCheck.js";
 
 describe("resolveJsonModuleCheck", () => {

@@ -1,4 +1,4 @@
-import { ModuleKind, ModuleResolutionKind } from "typescript";
+import { ModuleKind, ModuleResolutionKind } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.module-resolution.mismatch";

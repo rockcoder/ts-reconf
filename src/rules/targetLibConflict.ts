@@ -1,5 +1,5 @@
 import type { Rule, Finding, AnalysisContext } from "../types.js";
-import { ScriptTarget } from "typescript";
+import { ScriptTarget } from "typescript/sync";
 
 const ruleId = "ts.target-lib.conflict";
 

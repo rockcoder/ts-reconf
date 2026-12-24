@@ -1,4 +1,4 @@
-import { ModuleKind } from "typescript";
+import { ModuleKind } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.verbatimModuleSyntax.check";
