@@ -1,4 +1,4 @@
-import { ModuleResolutionKind, ScriptTarget } from "typescript";
+import { ModuleResolutionKind } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.moduleResolution.outdated";
@@ -23,12 +23,12 @@ export const moduleResolutionOutdatedRule: Rule = {
         }
 
         const target = options.target;
-        if (target === ScriptTarget.ES3 || target === ScriptTarget.ES5) {
+        if (target === 0 || target === 1) {
             findings.push({
                 ruleId: ruleId,
                 category: "suggestion",
                 severity: "warn",
-                message: `"target": "${ScriptTarget[target]}" is deprecated in TypeScript 6.0. Choose a target supported by your runtime, or use another compiler if you need legacy output.`,
+                message: `"target": "${target === 0 ? "ES3" : "ES5"}" is deprecated. Choose a target supported by your runtime, or use another compiler if you need legacy output.`,
             });
         }
 

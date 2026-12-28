@@ -1,4 +1,4 @@
-import { JsxEmit } from "typescript";
+import { JsxEmit } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.jsx.legacyTransform";

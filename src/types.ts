@@ -1,4 +1,6 @@
-import type { CompilerOptions } from "typescript";
+// TypeScript 7 exposes a narrower option type than the full set of options
+// this analyzer intentionally inspects (including deprecated options).
+export type CompilerOptions = Record<string, any>;
 
 export type Severity = "info" | "warn" | "error";
 

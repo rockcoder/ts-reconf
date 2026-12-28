@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { ModuleKind } from "typescript";
+import { ModuleKind } from "typescript/sync";
 import type { Rule, Finding, AnalysisContext } from "../types.js";
 
 const ruleId = "ts.module.package-type";

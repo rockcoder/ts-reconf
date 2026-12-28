@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { ModuleKind } from "typescript";
+import { ModuleKind } from "typescript/sync";
 import { modulePackageTypeRule } from "../../rules/modulePackageType.js";
 
 describe("modulePackageType", () => {
