@@ -31,4 +31,16 @@ describe("targetLibConflict", () => {
 
         expect(targetLibConflictRule.analyze(config)).toHaveLength(0);
     });
+
+    it("recognizes future annual target and lib versions", () => {
+        const config: AnalysisContext = {
+            compilerOptions: {
+                target: ScriptTarget.ES2025,
+                lib: ["lib.es2026.d.ts"],
+            },
+            rawConfig: {},
+        };
+
+        expect(targetLibConflictRule.analyze(config)).toHaveLength(1);
+    });
 });

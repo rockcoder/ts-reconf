@@ -9,11 +9,11 @@ export const allowSyntheticDefaultImportsRule: Rule = {
         const compilerOptions = config.compilerOptions ?? {};
         const findings: Finding[] = [];
 
-        if (compilerOptions.allowSyntheticDefaultImports && compilerOptions.esModuleInterop !== false) {
+        if (compilerOptions.allowSyntheticDefaultImports) {
             findings.push({
                 ruleId: ruleId,
                 severity: "info",
-                message: `"allowSyntheticDefaultImports" is redundant when "esModuleInterop" is enabled. Both options default to true in TypeScript 6.0.`,
+                message: `"allowSyntheticDefaultImports": true is redundant because TypeScript 6.0 and later always enable synthetic default imports.`,
                 category: "redundant"
             });
         }

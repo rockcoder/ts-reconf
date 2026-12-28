@@ -14,7 +14,7 @@ describe("modulePackageType", () => {
             rawConfig: {},
             configPath: join(dir, "tsconfig.json"),
         });
-        expect(findings[0]?.message).toContain("conflicts");
+        expect(findings[0]?.message).toContain("may emit .js files");
         rmSync(dir, { recursive: true, force: true });
     });
 });

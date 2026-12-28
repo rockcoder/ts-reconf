@@ -15,11 +15,13 @@ export const allowJsCheckRule: Rule = {
 
         const findings: Finding[] = [];
 
-        if (checkJs && !allowJs) {
+        // TypeScript treats allowJs as enabled by default when checkJs is set.
+        // Only an explicit false disables JavaScript inputs.
+        if (checkJs && allowJs === false) {
             findings.push({
                 ruleId: ruleId,
                 severity: "warn",
-                message: `The "checkJs" option is enabled without "allowJs". "checkJs" has no effect unless "allowJs" is also enabled. Consider enabling "allowJs" if you want to type-check JavaScript files, or disable "checkJs" if you only want to type-check TypeScript files.`,
+                message: `Both "checkJs": true and "allowJs": false are set. JavaScript files will not be included for checking; remove "allowJs": false if you want TypeScript to check JavaScript files.`,
                 category: "explanation"
             });
         }

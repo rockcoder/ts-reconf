@@ -5,7 +5,7 @@ const ruleId = "ts.paths-baseurl.conflict";
 /**
  * Checks for the deprecated baseUrl option.
  *
- * TypeScript 6.0 deprecates baseUrl and no longer uses it as a lookup root.
+ * TypeScript 6.0 deprecated baseUrl; TypeScript 7.0 removed it.
  */
 export const pathsWithoutBaseUrlRule: Rule = {
     id: ruleId,
@@ -20,7 +20,7 @@ export const pathsWithoutBaseUrlRule: Rule = {
             findings.push({
                 ruleId: ruleId,
                 severity: "info",
-                message: `"baseUrl" is deprecated in TypeScript 6.0 and no longer acts as a lookup root. Remove it and make any "paths" targets relative to the tsconfig file, or add an explicit catch-all mapping if you relied on bare-specifier lookup.`,
+                message: `"baseUrl" was deprecated in TypeScript 6.0 and removed in TypeScript 7. Remove it and make any "paths" targets relative to the tsconfig file, or add an explicit catch-all mapping if you relied on bare-specifier lookup.`,
                 category: "suggestion"
             });
         }
